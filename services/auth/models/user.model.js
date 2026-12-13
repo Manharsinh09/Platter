@@ -12,16 +12,27 @@ const UserSchema = mongoose.Schema({
     },
     mobile: {
         type: String,
-        required: true,
+        // required: true,
     },
     password: {
         type: String
     },
     role: {
         type: String,
-        enum: ["admin", "user", "restaurant", "rider"],
+        enum: ["Admin", "User", "Restaurant", "Rider"],
         required: true
+    },
+    otp: {
+        type: String
+    },
+    otpVerified: {
+        type: Boolean,
+        default: false
+    },
+    otpExpired: {
+        type: Date
     }
+
 
 }, { timestamps: true });
 

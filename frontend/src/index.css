@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Platter Food Delivery — Global Theme CSS Variables
+   Supports Light Mode (default) and Dark Mode (.dark or [data-theme="dark"])
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand & Accent */
+  --primary: #ff5a1f;
+  --primary-hover: #e5480f;
+  --primary-soft: #fff1eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #1c1917;
+  --secondary-hover: #292524;
+  --secondary-foreground: #ffffff;
+
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+
+  /* Surfaces & Backgrounds */
+  --background: #faf8f5;
+  --surface: #ffffff;
+  --surface-muted: #f3efe95b;
+  --overlay: rgb(28 25 23 / 0.5);
+
+  /* Typography */
+  --foreground: #1c1917;
+  --muted: #6b655e;
+  --subtle: #9c948b;
+
+  /* Borders */
+  --border: #ddd;
+  --border-strong: #d4ccc0;
+
+  /* Semantic & Food Delivery Status */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #d97706;
+  --warning-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+
+  --rating: #f59e0b;
+  --veg: #15803d;
+  --nonveg: #b91c1c;
+  --promo: #0d9488;
+  --promo-soft: #ccfbf1;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px -2px rgb(28 25 23 / 0.06), 0 1px 4px -1px rgb(28 25 23 / 0.04);
+  --shadow-card-hover: 0 12px 28px -6px rgb(28 25 23 / 0.12), 0 4px 10px -3px rgb(28 25 23 / 0.06);
+  --shadow-floating: 0 16px 40px -8px rgb(28 25 23 / 0.18);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand & Accent */
+  --primary: #ff6e3a;
+  --primary-hover: #ff8457;
+  --primary-soft: #33190f;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f5f4;
+  --secondary-hover: #e7e5e4;
+  --secondary-foreground: #1c1917;
+
+  --accent: #fbbf24;
+  --accent-soft: #362809;
+
+  /* Surfaces & Backgrounds */
+  --background: #0f0e0d;
+  --surface: #1a1816;
+  --surface-muted: #262320;
+  --overlay: rgb(0 0 0 / 0.7);
+
+  /* Typography */
+  --foreground: #faf8f5;
+  --muted: #a8a29e;
+  --subtle: #78716c;
+
+  /* Borders */
+  --border: #2e2a26;
+  --border-strong: #443e38;
+
+  /* Semantic & Food Delivery Status */
+  --success: #22c55e;
+  --success-soft: #102a1a;
+  --warning: #f59e0b;
+  --warning-soft: #332309;
+  --danger: #ef4444;
+  --danger-soft: #331414;
+
+  --rating: #fbbf24;
+  --veg: #22c55e;
+  --nonveg: #ef4444;
+  --promo: #2dd4bf;
+  --promo-soft: #0f2e2b;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px -2px rgb(0 0 0 / 0.35);
+  --shadow-card-hover: 0 12px 28px -6px rgb(0 0 0 / 0.5);
+  --shadow-floating: 0 16px 40px -8px rgb(0 0 0 / 0.65);
+}
+
+/* Map CSS variables into Tailwind v4 utility classes */
+@theme inline {
+  /* Colors */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-overlay: var(--overlay);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-rating: var(--rating);
+  --color-veg: var(--veg);
+  --color-nonveg: var(--nonveg);
+  --color-promo: var(--promo);
+  --color-promo-soft: var(--promo-soft);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-floating: var(--shadow-floating);
+}
+
+@layer base {
+
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--primary-soft);
+    color: var(--primary);
+  }
+}
