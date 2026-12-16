@@ -4,23 +4,29 @@ import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { signInWithPopup } from "firebase/auth";
 import { auth, googleProvider } from '../utils/firebase'
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 export const Signin = () => {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [err, setError] = useState("");
-
+    const dispatch = useDispatch();
     const navigate = useNavigate();
+    const baseUrl = import.meta.env.VITE_SERVER_URL;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
-            const user = await axios.post("http://localhost:8000/api/auth/signin",
+            const user = await axios.post(`${baseUrl}/api/auth/signin`,
                 { email, password },
                 { withCredentials: true }
             );
+            console.log(user)
+            dispatch(setUserData(user.data));
+
             if (user) {
                 navigate("/");
             }
@@ -38,7 +44,7 @@ export const Signin = () => {
         try {
             const result = await signInWithPopup(auth, googleProvider);
 
-            const user = await axios.post("http://localhost:8000/api/auth/google-auth",
+            const user = await axios.post(`${baseUrl}/api/auth/google-auth`,
                 {
                     fullname: result.user.displayName,
                     email: result.user.email,
@@ -46,7 +52,7 @@ export const Signin = () => {
                 },
                 { withCredentials: true }
             );
-
+            dispatch(setUserData(user.data));
             navigate("/");
 
         } catch (error) {
@@ -67,7 +73,7 @@ export const Signin = () => {
                 <form className="px-6 lg:px-10 felx flex-col justify-center item-center ">
                     <div className="py-1 md:py-2 flex flex-col ">
                         <label htmlFor="email" className="text-sm md:text-base mb-1 font-semibold text-foreground">Email</label>
-                        <input type="text" placeholder="Enter Email" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="text" required placeholder="Enter Email" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
@@ -75,7 +81,7 @@ export const Signin = () => {
 
                     <div className="py-1 md:py-2 flex flex-col ">
                         <label htmlFor="password" className="text-sm md:text-base mb-1 font-semibold text-foreground">Password</label>
-                        <input type="text" placeholder="Enter Password" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="password" required placeholder="Enter Password" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />
@@ -97,8 +103,9 @@ export const Signin = () => {
                             onClick={handleGoogleAuth}
                         >
                             <FcGoogle size={20} />
-                            Sign up with Google</button>
+                            Sign in with Google</button>
                     </div>
+                    <p className="text-muted text-sm text-center py-2"> Dont have a account ! <a href="/signup" className="text-primary">Click Here</a> </p>
                 </form>
             </div >
 

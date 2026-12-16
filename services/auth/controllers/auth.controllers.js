@@ -74,7 +74,7 @@ export const Signin = async (req, res) => {
         return res.status(200).json(user);
 
     } catch (error) {
-        return res.status(401).json({ message: "signin error" });
+        return res.status(401).json({ message: "Enter Valid Data" });
     }
 }
 
@@ -103,7 +103,7 @@ export const GoogleAuth = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
-        return res.status(201).json({ message: "google auth succesfuly" });
+        return res.status(201).json(user);
     } catch (error) {
         return res.status(500).json({ message: "google auth error" });
     }

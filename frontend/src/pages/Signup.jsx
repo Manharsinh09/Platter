@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { auth, googleProvider } from '../utils/firebase'
 import { signInWithPopup } from "firebase/auth";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 export const Signup = () => {
     const [role, setRole] = useState("User");
@@ -12,21 +14,15 @@ export const Signup = () => {
     const [mobile, setMobile] = useState("");
     const [password, setPassword] = useState("");
     const [err, setError] = useState("");
-
+    const dispatch = useDispatch();
     const navigate = useNavigate();
+    const baseUrl = import.meta.env.VITE_SERVER_URL;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        // if (mobile.length < 10) {
-        //     alert("mobile mustgreater then 10 charator");
-        //     return;
-        // }
-        // if (password.length < 6) {
-        //     alert("password mustgreater then 6 charator");
-        //     return;
-        // }
+
         try {
-            const user = await axios.post("http://localhost:8000/api/auth/signup",
+            const user = await axios.post(`${baseUrl}/api/auth/signup`,
                 {
                     fullname,
                     email,
@@ -36,9 +32,8 @@ export const Signup = () => {
                 },
                 { withCredentials: true }
             );
+            dispatch(setUserData(user.data));
             navigate("/");
-
-            console.log(user);
         } catch (error) {
             console.log(error);
             setError(error.response.data.message);
@@ -50,7 +45,7 @@ export const Signup = () => {
         try {
             const result = await signInWithPopup(auth, googleProvider);
             console.log(result.user);
-            const user = await axios.post("http://localhost:8000/api/auth/google-auth",
+            const user = await axios.post(`${baseUrl}/api/auth/google-auth`,
                 {
                     fullname: result.user.displayName,
                     email: result.user.email,
@@ -58,8 +53,7 @@ export const Signup = () => {
                 },
                 { withCredentials: true }
             );
-            console.log(user);
-
+            dispatch(setUserData(user.data));
             navigate("/");
 
 
@@ -76,7 +70,7 @@ export const Signup = () => {
                 <form className="px-6 lg:px-10 felx flex-col justify-center item-center ">
                     <div className="py-1 flex flex-col ">
                         <label htmlFor="name" className="text-sm md:text-base mb-1 font-semibold text-foreground">Full Name</label>
-                        <input type="text" placeholder="Enter Full Name" className="w-full  border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="text" required placeholder="Enter Full Name" className="w-full  border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={fullname}
                             onChange={(e) => setName(e.target.value)}
                         />
@@ -84,7 +78,7 @@ export const Signup = () => {
 
                     <div className="py-1 flex flex-col ">
                         <label htmlFor="email" className="text-sm md:text-base mb-1 font-semibold text-foreground">Email</label>
-                        <input type="text" placeholder="Enter Email" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="text" required placeholder="Enter Email" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                         />
@@ -92,7 +86,7 @@ export const Signup = () => {
 
                     <div className="py-1 flex flex-col ">
                         <label htmlFor="mobile" className="text-sm md:text-base mb-1 font-semibold text-foreground">Mobile No</label>
-                        <input type="text" placeholder="Enter Mobile No" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="text" required placeholder="Enter Mobile No" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={mobile}
                             onChange={(e) => setMobile(e.target.value)}
                         />
@@ -100,7 +94,7 @@ export const Signup = () => {
 
                     <div className="py-1 flex flex-col ">
                         <label htmlFor="password" className="text-sm md:text-base mb-1 font-semibold text-foreground">Password</label>
-                        <input type="text" placeholder="Enter Password" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
+                        <input type="password" required placeholder="Enter Password" className="w-full border-2 border-border-strong text-foreground rounded-sm px-2 py-1 md:py-2 outline-none focus:border-primary focus:bg-surface"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                         />

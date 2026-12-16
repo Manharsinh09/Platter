@@ -8,11 +8,12 @@ export const ForgotPassword = () => {
     const [password, setPassword] = useState("");
     const [otp, setOtp] = useState("");
     const [step, setStep] = useState(1);
+    const baseUrl = import.meta.env.VITE_SERVER_URL;
 
     const handleSendOtp = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post("http://localhost:8000/api/auth/send-otp",
+            const res = await axios.post(`${baseUrl}/api/auth/send-otp`,
                 { email },
                 { withCredentials: true }
             )
@@ -30,7 +31,7 @@ export const ForgotPassword = () => {
     const handleVerifyOtp = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post("http://localhost:8000/api/auth/verify-otp",
+            const res = await axios.post(`${baseUrl}/api/auth/verify-otp`,
 
                 { email, otp },
                 { withCredentials: true }
@@ -52,7 +53,7 @@ export const ForgotPassword = () => {
             return;
         }
         try {
-            const res = await axios.post("http://localhost:8000/api/auth/send-otp",
+            const res = await axios.post(`${baseUrl}/api/auth/send-otp`,
                 { email, password },
                 { withCredentials: true }
             )
